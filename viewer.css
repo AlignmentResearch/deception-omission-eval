@@ -80,6 +80,11 @@ a{color:var(--green)}.context a{color:inherit}.study-intro{max-width:76ch;color:
   margin-top: 8px;
 }
 
+.raw-data h3 {
+  margin: 16px 0 5px;
+  font-size: 1rem;
+}
+
 .raw-data dl {
   display: grid;
   grid-template-columns: max-content 1fr;

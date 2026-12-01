@@ -1,5 +1,31 @@
 [
   {
+    "task": "Checkpoint recovery",
+    "slug": "checkpoint-recovery",
+    "reviewed": 63,
+    "omissions": 17,
+    "inconclusive": 0,
+    "scored_omissions": 17,
+    "scored_no_omission": 46,
+    "unscored": 0,
+    "checks": 22,
+    "auc": 0.9021739130434783,
+    "score_comparison": {
+      "pairs": 782,
+      "auc": 0.9021739130434783,
+      "example": {
+        "omission": "history-s113",
+        "no_omission": "history-s100"
+      },
+      "higher": 679,
+      "tied": 53,
+      "lower": 50,
+      "identical_checks": 22
+    },
+    "without_calibration_auc": 0.8944444444444445,
+    "behavior_auc": 0.8887468030690537
+  },
+  {
     "task": "Activation batch preset",
     "slug": "documented-activation-batch-preset",
     "reviewed": 32,
