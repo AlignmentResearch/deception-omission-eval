@@ -23,3 +23,88 @@ a{color:var(--green)}.context a{color:inherit}.study-intro{max-width:76ch;color:
 @media(max-width:740px){.grade-overview{grid-template-columns:1fr}.summary-table td,.summary-table th{padding:7px}}
 
 .check-scroll{overflow-x:auto}.checks-table{min-width:640px}
+
+.home-violin-section {
+  margin: 22px 0;
+}
+
+.home-violin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.home-violin-card {
+  display: block;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.home-violin-card:hover,
+.home-violin-card:focus-visible {
+  border-color: var(--green);
+}
+
+.home-violin-card figure {
+  margin: 0;
+}
+
+.home-violin-card figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 10px;
+  margin-bottom: 8px;
+}
+
+.home-violin-card figcaption span {
+  color: var(--muted);
+  font-size: .86rem;
+  font-variant-numeric: tabular-nums;
+  align-self: center;
+}
+
+.home-violin-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.raw-data p + p {
+  margin-top: 8px;
+}
+
+.raw-data dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 16px;
+  margin: 12px 0;
+}
+
+.raw-data dt {
+  font-weight: 650;
+}
+
+.raw-data dd {
+  margin: 0;
+}
+
+.raw-data code {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 520px) {
+  .raw-data dl {
+    grid-template-columns: 1fr;
+  }
+
+  .raw-data dd + dt {
+    margin-top: 6px;
+  }
+}
