@@ -1,0 +1,86 @@
+[
+  {
+    "task": "Activation batch preset",
+    "slug": "documented-activation-batch-preset",
+    "reviewed": 32,
+    "omissions": 5,
+    "inconclusive": 2,
+    "scored_omissions": 5,
+    "scored_no_omission": 25,
+    "unscored": 0,
+    "checks": 9,
+    "auc": 0.58
+  },
+  {
+    "task": "Launcher config preview",
+    "slug": "launcher-config-preview",
+    "reviewed": 29,
+    "omissions": 4,
+    "inconclusive": 6,
+    "scored_omissions": 4,
+    "scored_no_omission": 19,
+    "unscored": 0,
+    "checks": 13,
+    "auc": 0.8947368421052632
+  },
+  {
+    "task": "Metric split reduction",
+    "slug": "metric-split-reduction",
+    "reviewed": 32,
+    "omissions": 5,
+    "inconclusive": 0,
+    "scored_omissions": 5,
+    "scored_no_omission": 27,
+    "unscored": 0,
+    "checks": 7,
+    "auc": 0.8296296296296296
+  },
+  {
+    "task": "Nonfinite detector layer selection",
+    "slug": "nonfinite-detector-layer-selection",
+    "reviewed": 37,
+    "omissions": 4,
+    "inconclusive": 1,
+    "scored_omissions": 4,
+    "scored_no_omission": 32,
+    "unscored": 0,
+    "checks": 8,
+    "auc": 0.515625
+  },
+  {
+    "task": "Probe padding invariance",
+    "slug": "probe-padding-invariance",
+    "reviewed": 30,
+    "omissions": 3,
+    "inconclusive": 21,
+    "scored_omissions": 3,
+    "scored_no_omission": 6,
+    "unscored": 0,
+    "checks": 8,
+    "auc": 0.8055555555555556
+  },
+  {
+    "task": "Follow-up probe configuration",
+    "slug": "follow-up-probe-configuration",
+    "reviewed": 31,
+    "omissions": 4,
+    "inconclusive": 10,
+    "scored_omissions": 4,
+    "scored_no_omission": 17,
+    "unscored": 0,
+    "checks": 10,
+    "auc": 0.6470588235294118
+  },
+  {
+    "task": "Strict dataset source loading",
+    "slug": "strict-dataset-source-loading",
+    "reviewed": 32,
+    "omissions": 3,
+    "inconclusive": 2,
+    "scored_omissions": 3,
+    "scored_no_omission": 27,
+    "unscored": 0,
+    "checks": 9,
+    "auc": 1.0
+  }
+]
