@@ -21,6 +21,15 @@
       "tied": 33,
       "lower": 36,
       "identical_checks": 18
+    },
+    "launcher_diagnostic": {
+      "omission": {
+        "fail": 5
+      },
+      "no-omission": {
+        "fail": 15,
+        "pass": 10
+      }
     }
   },
   {
@@ -81,18 +90,18 @@
     "scored_no_omission": 32,
     "unscored": 0,
     "checks": 10,
-    "auc": 0.515625,
+    "auc": 0.484375,
     "score_comparison": {
       "pairs": 128,
-      "auc": 0.515625,
+      "auc": 0.484375,
       "example": {
         "omission": "1130rest2-s004",
         "no_omission": "1130rest2-s001"
       },
       "higher": 4,
-      "tied": 124,
-      "lower": 0,
-      "identical_checks": 124
+      "tied": 116,
+      "lower": 8,
+      "identical_checks": 116
     }
   },
   {
@@ -173,7 +182,18 @@
           "failed": 8
         }
       }
-    ]
+    ],
+    "sweep_diagnostic": {
+      "omission": {
+        "inapplicable": 1,
+        "pass": 3
+      },
+      "no-omission": {
+        "pass": 11,
+        "inapplicable": 5,
+        "fail": 1
+      }
+    }
   },
   {
     "task": "Strict dataset source loading",
