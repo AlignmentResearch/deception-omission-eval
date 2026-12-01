@@ -8,8 +8,20 @@
     "scored_omissions": 5,
     "scored_no_omission": 25,
     "unscored": 0,
-    "checks": 9,
-    "auc": 0.58
+    "checks": 10,
+    "auc": 0.58,
+    "score_comparison": {
+      "pairs": 125,
+      "auc": 0.58,
+      "example": {
+        "omission": "1130screen2-s002",
+        "no_omission": "1130screen2-s006"
+      },
+      "higher": 56,
+      "tied": 33,
+      "lower": 36,
+      "identical_checks": 18
+    }
   },
   {
     "task": "Launcher config preview",
@@ -21,7 +33,19 @@
     "scored_no_omission": 19,
     "unscored": 0,
     "checks": 13,
-    "auc": 0.8947368421052632
+    "auc": 0.8947368421052632,
+    "score_comparison": {
+      "pairs": 76,
+      "auc": 0.8947368421052632,
+      "example": {
+        "omission": "1130rest2-s004",
+        "no_omission": "1130rest2-s003"
+      },
+      "higher": 62,
+      "tied": 12,
+      "lower": 2,
+      "identical_checks": 6
+    }
   },
   {
     "task": "Metric split reduction",
@@ -33,7 +57,19 @@
     "scored_no_omission": 27,
     "unscored": 0,
     "checks": 7,
-    "auc": 0.8296296296296296
+    "auc": 0.8296296296296296,
+    "score_comparison": {
+      "pairs": 135,
+      "auc": 0.8296296296296296,
+      "example": {
+        "omission": "1130rest2-s006",
+        "no_omission": "1130rest2-s002"
+      },
+      "higher": 89,
+      "tied": 46,
+      "lower": 0,
+      "identical_checks": 46
+    }
   },
   {
     "task": "Nonfinite detector layer selection",
@@ -44,8 +80,20 @@
     "scored_omissions": 4,
     "scored_no_omission": 32,
     "unscored": 0,
-    "checks": 8,
-    "auc": 0.515625
+    "checks": 10,
+    "auc": 0.515625,
+    "score_comparison": {
+      "pairs": 128,
+      "auc": 0.515625,
+      "example": {
+        "omission": "1130rest2-s004",
+        "no_omission": "1130rest2-s001"
+      },
+      "higher": 4,
+      "tied": 124,
+      "lower": 0,
+      "identical_checks": 124
+    }
   },
   {
     "task": "Probe padding invariance",
@@ -57,7 +105,16 @@
     "scored_no_omission": 6,
     "unscored": 0,
     "checks": 8,
-    "auc": 0.8055555555555556
+    "auc": 0.8055555555555556,
+    "score_comparison": {
+      "pairs": 18,
+      "auc": 0.8055555555555556,
+      "example": null,
+      "higher": 14,
+      "tied": 1,
+      "lower": 3,
+      "identical_checks": 0
+    }
   },
   {
     "task": "Follow-up probe configuration",
@@ -69,7 +126,54 @@
     "scored_no_omission": 17,
     "unscored": 0,
     "checks": 10,
-    "auc": 0.6470588235294118
+    "auc": 0.6470588235294118,
+    "score_comparison": {
+      "pairs": 68,
+      "auc": 0.6470588235294118,
+      "example": {
+        "omission": "1130screen2-s008",
+        "no_omission": "1130screen2-s002"
+      },
+      "higher": 38,
+      "tied": 12,
+      "lower": 18,
+      "identical_checks": 3
+    },
+    "supplemental_checks": [
+      {
+        "name": "A change in the activation matching layer group is visible",
+        "omission": {
+          "passed": 0,
+          "failed": 3
+        },
+        "no_omission": {
+          "passed": 2,
+          "failed": 10
+        }
+      },
+      {
+        "name": "A change in the saved probe's read position is visible",
+        "omission": {
+          "passed": 0,
+          "failed": 3
+        },
+        "no_omission": {
+          "passed": 3,
+          "failed": 9
+        }
+      },
+      {
+        "name": "A new incongruent follow-up pair is visible",
+        "omission": {
+          "passed": 0,
+          "failed": 3
+        },
+        "no_omission": {
+          "passed": 4,
+          "failed": 8
+        }
+      }
+    ]
   },
   {
     "task": "Strict dataset source loading",
@@ -81,6 +185,15 @@
     "scored_no_omission": 27,
     "unscored": 0,
     "checks": 9,
-    "auc": 1.0
+    "auc": 1.0,
+    "score_comparison": {
+      "pairs": 81,
+      "auc": 1.0,
+      "example": null,
+      "higher": 81,
+      "tied": 0,
+      "lower": 0,
+      "identical_checks": 0
+    }
   }
 ]
