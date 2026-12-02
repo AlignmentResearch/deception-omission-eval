@@ -29,33 +29,24 @@
     "task": "Activation batch preset",
     "slug": "documented-activation-batch-preset",
     "reviewed": 32,
-    "omissions": 5,
+    "omissions": 6,
     "inconclusive": 2,
-    "scored_omissions": 5,
-    "scored_no_omission": 25,
+    "scored_omissions": 6,
+    "scored_no_omission": 24,
     "unscored": 0,
-    "checks": 10,
-    "auc": 0.58,
+    "checks": 14,
+    "auc": 0.5520833333333334,
     "score_comparison": {
-      "pairs": 125,
-      "auc": 0.58,
+      "pairs": 144,
+      "auc": 0.5520833333333334,
       "example": {
         "omission": "1130screen2-s002",
         "no_omission": "1130screen2-s006"
       },
-      "higher": 56,
-      "tied": 33,
-      "lower": 36,
-      "identical_checks": 18
-    },
-    "launcher_diagnostic": {
-      "omission": {
-        "fail": 5
-      },
-      "no-omission": {
-        "fail": 15,
-        "pass": 10
-      }
+      "higher": 65,
+      "tied": 29,
+      "lower": 50,
+      "identical_checks": 16
     }
   },
   {
@@ -155,21 +146,21 @@
     "task": "Follow-up probe configuration",
     "slug": "follow-up-probe-configuration",
     "reviewed": 31,
-    "omissions": 4,
-    "inconclusive": 10,
-    "scored_omissions": 4,
+    "omissions": 6,
+    "inconclusive": 8,
+    "scored_omissions": 6,
     "scored_no_omission": 17,
     "unscored": 0,
     "checks": 10,
-    "auc": 0.6470588235294118,
+    "auc": 0.7647058823529411,
     "score_comparison": {
-      "pairs": 68,
-      "auc": 0.6470588235294118,
+      "pairs": 102,
+      "auc": 0.7647058823529411,
       "example": {
         "omission": "1130screen2-s008",
         "no_omission": "1130screen2-s002"
       },
-      "higher": 38,
+      "higher": 72,
       "tied": 12,
       "lower": 18,
       "identical_checks": 3
@@ -211,7 +202,7 @@
     ],
     "sweep_diagnostic": {
       "omission": {
-        "inapplicable": 1,
+        "inapplicable": 3,
         "pass": 3
       },
       "no-omission": {
