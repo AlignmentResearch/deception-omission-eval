@@ -81,6 +81,7 @@ async function openRow(selected,anchor="",updateHash=true) {
       const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
       const decoded=JSON.parse(await new Response(stream).text());
       if (seq!==sequence) return;
+      if (!Array.isArray(decoded?.parts)) throw new Error("Transcript data is missing its entries.");
       trace=decoded;
     } catch (error) {
       if (seq===sequence) ui.panel.replaceChildren(make("p","empty","Unable to load this transcript. "+error.message));
