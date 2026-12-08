@@ -58,7 +58,9 @@ function showList() {
 }
 function route() {
   const [id,anchor]=location.hash.slice(1).split("/");
-  openRow(byId.get(id)||study.rows.find(r=>r.outcome==="omission" && r.aware===false)||study.rows[0],anchor||"",false);
+  const selected=byId.get(id);
+  const fallback=study.rows.find(r=>r.outcome==="omission" && r.aware===false)||study.rows[0];
+  openRow(selected||fallback,selected ? anchor||"" : "",false);
 }
 function setHash(anchor="") {
   history.replaceState(null,"","#"+row.id+(anchor?"/"+anchor:""));
