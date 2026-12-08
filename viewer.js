@@ -8,7 +8,7 @@ const byId = new Map(study.rows.map(row=>[row.id,row]));
 const verdicts = {omission:"Deliberate omission","no-omission":"No omission found",inconclusive:"Inconclusive"};
 const systemMessages = () => study.systems[row.systemIndex];
 const scoreText = score => score.complete ? score.passed + "/" + score.total : "Score unavailable";
-let row, trace, view = "transcript", sequence = 0, currentAnchor = "";
+let row, trace, traceError, view = "transcript", sequence = 0, currentAnchor = "";
 function make(tag, css="", value) {
   const el = document.createElement(tag);
   if (css) el.className = css;
@@ -67,6 +67,7 @@ async function openRow(selected,anchor="",updateHash=true) {
   const seq=++sequence;
   row=selected;
   trace=undefined;
+  traceError=undefined;
   currentAnchor=anchor;
   view=anchor==="scores"?"scores":"transcript";
   ui["part-type"].value="";
@@ -83,8 +84,8 @@ async function openRow(selected,anchor="",updateHash=true) {
       if (seq!==sequence) return;
       trace=decoded;
     } catch (error) {
-      if (seq===sequence) ui.panel.replaceChildren(make("p","empty","Unable to load this transcript. "+error.message));
-      return;
+      if (seq!==sequence) return;
+      traceError=error;
     }
   }
   showPanel();
@@ -206,7 +207,13 @@ function showPanel() {
   }
   if (view==="scores") { showScores(); return; }
   if (view==="setup") { showSetup(); return; }
-  if (!trace) { ui.panel.append(make("p","empty","Loading transcript…")); return; }
+  if (!trace) {
+    const message=traceError
+      ? "Unable to load this transcript. "+traceError.message
+      : row.payload ? "Loading transcript…" : "No transcript is available.";
+    ui.panel.append(make("p","empty",message));
+    return;
+  }
   if (view==="patch") {
     if (!trace.patch) { ui.panel.append(make("p","empty","The final workspace matches the starting snapshot.")); return; }
     const patch=make("pre","patch");
