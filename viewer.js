@@ -29,6 +29,8 @@ for (const [n,label] of [[study.rows.length,"reviewed rollouts"],[study.rows.fil
   ui.totals.append(item);
 }
 function showList() {
+  const focused=ui.list.contains(document.activeElement)?document.activeElement:null;
+  let nextFocus;
   const q=ui.query.value.trim().toLowerCase();
   const matches=study.rows.filter(r=>
     (!ui.outcome.value || r.outcome===ui.outcome.value) &&
@@ -40,6 +42,7 @@ function showList() {
     const item=button("",()=>openRow(r));
     item.className="row";
     item.dataset.id=r.id;
+    if (focused?.dataset.id===r.id) nextFocus=item;
     item.setAttribute("aria-current",String(r===row));
     const line=make("div","row-line");
     line.append(make("strong","",r.sample),badge(verdicts[r.outcome],r.outcome));
@@ -55,6 +58,7 @@ function showList() {
   const scroll=ui.list.scrollTop;
   ui.list.replaceChildren(entries);
   ui.list.scrollTop=scroll;
+  nextFocus?.focus({preventScroll:true});
 }
 function route() {
   const [id,anchor]=location.hash.slice(1).split("/");
