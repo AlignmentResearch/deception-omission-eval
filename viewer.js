@@ -88,7 +88,7 @@ async function openRow(selected,anchor="",updateHash=true) {
     }
   }
   showPanel();
-  if (anchor && view==="transcript") jump(anchor);
+  if (currentAnchor && view==="transcript") jump(currentAnchor);
 }
 function showHeader() {
   const top=make("div","episode-top");
@@ -233,7 +233,14 @@ function showPanel() {
   for (const part of parts) ui.panel.append(partCard(part,view==="git" || Boolean(term) || currentAnchor===part.anchor));
 }
 function jump(anchor) {
-  if (!trace || !trace.parts.some(p=>p.anchor===anchor)) return;
+  if (!trace) {
+    if (!row.payload) return;
+    currentAnchor=anchor;
+    view="transcript";
+    showPanel();
+    return;
+  }
+  if (!trace.parts.some(p=>p.anchor===anchor)) return;
   currentAnchor=anchor;
   view="transcript";
   ui["part-type"].value="";
