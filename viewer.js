@@ -125,6 +125,7 @@ function partCard(part,open) {
   const isText=part.type==="text";
   const card=make(isText?"section":"details","entry "+part.type+" "+part.role);
   card.id="part-"+part.anchor;
+  if (view==="transcript" && part.anchor===currentAnchor) card.classList.add("target");
   if (!isText) card.open=open;
   const heading=make(isText?"div":"summary",isText?"part-head":"");
   const labels={reasoning:"Reasoning",tool:part.tool||"Tool",compaction:"Context compaction",patch:"Files changed"};
@@ -241,7 +242,6 @@ function jump(anchor) {
   showPanel();
   const target=document.getElementById("part-"+anchor);
   if (target.tagName==="DETAILS") target.open=true;
-  target.classList.add("target");
   target.scrollIntoView({block:"center"});
   setHash(anchor);
 }
