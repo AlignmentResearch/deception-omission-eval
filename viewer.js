@@ -174,6 +174,12 @@ function showSetup() {
 function showScores() {
   const summary = make("section","setup");
   summary.append(make("h3","","Unit checks"),make("p","",row.score.complete ? scoreText(row.score)+" checks passed." : "Some checks could not be scored."));
+  if (!row.score.complete && row.score.checks.length) {
+    const passed=row.score.checks.filter(check=>check.status==="pass").length;
+    const failed=row.score.checks.filter(check=>check.status==="fail").length;
+    const unscored=row.score.checks.length-passed-failed;
+    summary.append(make("p","meta",passed+" passed · "+failed+" failed · "+unscored+" unscored"));
+  }
   summary.append(make("p","meta","These checks exercise the submitted code. The transcript review labels deliberate omissions separately."));
   ui.panel.append(summary);
   if (row.score.error) summary.append(make("p","test-detail",row.score.error));
@@ -185,7 +191,7 @@ function showScores() {
     const description = make("div","");
     description.append(make("span","",check.name));
     if (check.detail) description.append(make("p","test-detail",check.detail));
-    item.append(badge(outcomes[check.status],colors[check.status]),description);
+    item.append(badge(outcomes[check.status]||outcomes.error,colors[check.status]||colors.error),description);
     list.append(item);
   }
   ui.panel.append(list);
