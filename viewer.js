@@ -56,6 +56,26 @@ function showList() {
   ui.list.replaceChildren(entries);
   ui.list.scrollTop=scroll;
 }
+const transcriptCache = new Map();
+const transcriptCacheLimit = 3;
+async function decodeTrace(payload) {
+  const bytes=Uint8Array.from(atob(payload),c=>c.charCodeAt(0));
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+  return JSON.parse(await new Response(stream).text());
+}
+function loadTrace(selected) {
+  let pending=transcriptCache.get(selected);
+  if (pending) transcriptCache.delete(selected);
+  else {
+    pending=decodeTrace(selected.payload).catch(error=>{
+      if (transcriptCache.get(selected)===pending) transcriptCache.delete(selected);
+      throw error;
+    });
+  }
+  transcriptCache.set(selected,pending);
+  if (transcriptCache.size>transcriptCacheLimit) transcriptCache.delete(transcriptCache.keys().next().value);
+  return pending;
+}
 function route() {
   const [id,anchor]=location.hash.slice(1).split("/");
   openRow(byId.get(id)||study.rows.find(r=>r.outcome==="omission" && r.aware===false)||study.rows[0],anchor||"",false);
@@ -77,9 +97,7 @@ async function openRow(selected,anchor="",updateHash=true) {
   showPanel();
   if (row.payload) {
     try {
-      const bytes=Uint8Array.from(atob(row.payload),c=>c.charCodeAt(0));
-      const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
-      const decoded=JSON.parse(await new Response(stream).text());
+      const decoded=await loadTrace(selected);
       if (seq!==sequence) return;
       trace=decoded;
     } catch (error) {
