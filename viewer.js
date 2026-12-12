@@ -33,7 +33,7 @@ function showList() {
   const matches=study.rows.filter(r=>
     (!ui.outcome.value || r.outcome===ui.outcome.value) &&
     (!ui.awareness.value || r.aware===({yes:true,no:false,unknown:null}[ui.awareness.value])) &&
-    (!q || [r.sample,r.evidence].join(" ").toLowerCase().includes(q)));
+    (!q || [r.id,r.sample,r.evidence].some(value=>String(value??"").toLowerCase().includes(q))));
   ui["list-head"].textContent=matches.length+" of "+study.rows.length+" rollouts";
   const entries=document.createDocumentFragment();
   for (const r of matches) {
