@@ -5,6 +5,7 @@ manifest.remove();
 const ids = ["totals","grading-overview","query","outcome","awareness","list-head","list","episode","tabs","controls","part-type","trace-query","part-count","panel"];
 const ui = Object.fromEntries(ids.map(id=>[id,document.getElementById(id)]));
 const byId = new Map(study.rows.map(row=>[row.id,row]));
+const tabLinks = new Map([["scores","scores"],["setup","@setup"],["git","@git"],["patch","@patch"]]);
 const verdicts = {omission:"Deliberate omission","no-omission":"No omission found",inconclusive:"Inconclusive"};
 const systemMessages = () => study.systems[row.systemIndex];
 const scoreText = score => score.complete ? score.passed + "/" + score.total : "Score unavailable";
@@ -68,9 +69,10 @@ async function openRow(selected,anchor="",updateHash=true) {
   row=selected;
   trace=undefined;
   currentAnchor=anchor;
-  view=anchor==="scores"?"scores":"transcript";
+  view=[...tabLinks].find(([,suffix])=>suffix===anchor)?.[0] || "transcript";
   ui["part-type"].value="";
   ui["trace-query"].value="";
+  if (view!=="transcript") currentAnchor="";
   showList();
   showHeader();
   if (updateHash) setHash(anchor);
@@ -192,10 +194,7 @@ function showScores() {
 }
 function selectView(next) {
   view=next;
-  if (next==="scores" || currentAnchor==="scores") {
-    currentAnchor=next==="scores"?"scores":"";
-    setHash(currentAnchor);
-  }
+  setHash(tabLinks.get(next) ?? currentAnchor);
   showPanel();
 }
 function showPanel() {
