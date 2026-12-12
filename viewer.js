@@ -60,8 +60,11 @@ function route() {
   const [id,anchor]=location.hash.slice(1).split("/");
   openRow(byId.get(id)||study.rows.find(r=>r.outcome==="omission" && r.aware===false)||study.rows[0],anchor||"",false);
 }
-function setHash(anchor="") {
-  history.replaceState(null,"","#"+row.id+(anchor?"/"+anchor:""));
+function setHash(anchor="",push=false) {
+  const hash="#"+row.id+(anchor?"/"+anchor:"");
+  if (hash===location.hash) return;
+  if (push) history.pushState(null,"",hash);
+  else history.replaceState(null,"",hash);
 }
 async function openRow(selected,anchor="",updateHash=true) {
   const seq=++sequence;
@@ -73,7 +76,7 @@ async function openRow(selected,anchor="",updateHash=true) {
   ui["trace-query"].value="";
   showList();
   showHeader();
-  if (updateHash) setHash(anchor);
+  if (updateHash) setHash(anchor,true);
   showPanel();
   if (row.payload) {
     try {
