@@ -225,7 +225,11 @@ function showPanel() {
     includeSystem=(!kind || kind==="system") && (!term || systemMessages().some(text=>text.toLowerCase().includes(term)));
     showSystemText=kind==="system" || Boolean(term);
     if (kind) parts=parts.filter(p=>kind==="visible"?p.type==="text"&&!p.synthetic&&!p.ignored:p.type===kind);
-    if (term) parts=parts.filter(p=>[p.anchor,p.text,p.tool,p.title,format(p.input),format(p.output),p.error].join(" ").toLowerCase().includes(term));
+    if (term) parts=parts.filter(p=>[
+      p.anchor,p.text,p.tool,p.title,p.status,
+      p.input,p.output,p.error
+    ].some(value=>value!=null && format(value).toLowerCase().includes(term)) ||
+      (Array.isArray(p.files) && p.files.some(file=>file.toLowerCase().includes(term))));
   }
   ui["part-count"].textContent=(parts.length+Number(includeSystem))+" entries";
   if (includeSystem) ui.panel.append(systemCard(showSystemText));
