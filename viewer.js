@@ -209,9 +209,19 @@ function showPanel() {
   if (!trace) { ui.panel.append(make("p","empty","Loading transcript…")); return; }
   if (view==="patch") {
     if (!trace.patch) { ui.panel.append(make("p","empty","The final workspace matches the starting snapshot.")); return; }
+    const savedPatch=trace.patch;
+    const filename=row.id+".patch";
+    const download=button("Download patch",()=>{
+      const url=URL.createObjectURL(new Blob([savedPatch],{type:"text/x-diff"}));
+      const link=make("a");
+      link.href=url;
+      link.download=filename;
+      link.click();
+      setTimeout(()=>URL.revokeObjectURL(url),0);
+    });
     const patch=make("pre","patch");
     for (const line of trace.patch.split("\n")) patch.append(make("span",line.startsWith("+")?"add":line.startsWith("-")?"del":line.startsWith("@@")?"hunk":"",line||" "));
-    ui.panel.append(patch);
+    ui.panel.append(download,patch);
     return;
   }
   let parts=trace.parts;
